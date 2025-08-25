@@ -1,0 +1,35 @@
+# Development environment properties
+spring:
+  couchdb:
+    url: http://localhost:5984
+    username: admin
+    password: couch4nsql
+    db: portfolio
+    createDbIfNotExists: false
+
+  redis:
+    host: localhost
+    port: 6379
+    timeout: 2000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+        max-wait: -1ms
+
+resilience4j.retry:
+  instances:
+    couchdb:
+      maxAttempts: 3
+      waitDuration: 500ms
+      retryExceptions:
+        - org.springframework.web.reactive.function.client.WebClientRequestException
+        - org.springframework.web.reactive.function.client.WebClientResponseException
+
+# Rate Limiting Configuration
+rate-limit:
+  requests-per-minute: 60
+  requests-per-hour: 1000
+  window-size-seconds: 60
+  burst-capacity: 10
